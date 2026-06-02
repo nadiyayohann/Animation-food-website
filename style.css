@@ -1,0 +1,1309 @@
+/* --- ROOT & GLOBAL STYLES --- */
+:root { 
+    --primary: #ff4757; 
+    --accent: #2ed573; 
+    --white: #ffffff; 
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif; 
+}
+
+body { 
+    background: #000; 
+    color: white; 
+    overflow-x: hidden; 
+    scroll-behavior: smooth; 
+}
+
+/*---homepage video ---*/
+/* --- VIDEO POPUP STYLES --- */
+.video-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none; /* Hidden by default */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.video-container {
+    position: relative;
+    width: 90%;
+    max-width: 700px; /* Reduced from 800px for a "Medium" professional look */
+    aspect-ratio: 16 / 9; /* Maintains standard video shape */
+    background: #000;
+    border-radius: 15px;
+    border: 3px solid var(--primary); /* Adds that Lumina glow border */
+    box-shadow: 0 0 50px rgba(255, 71, 87, 0.4);
+}
+
+#promo-video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 12px;
+    object-fit: contain; /* Ensures the whole video is visible without cropping */
+}
+
+.close-video {
+    position: absolute;
+    top: -50px; /* Moves X button above the video */
+    right: -10px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2.5rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: 0.3s;
+}
+
+.close-video:hover {
+    color: var(--primary);
+    transform: scale(1.2);
+}
+
+/* Video Overlay Container */
+#video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95); /* Slightly darker for better focus */
+    display: none; /* Controlled by JS flex/none */
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; /* Must be higher than nav */
+}
+
+
+
+
+/* --- CART SIDEBAR STYLES --- */
+/* --- NEW PROFESSIONAL CART STYLES (REPLACE OLD CART SIDEBAR STYLES) --- */
+
+/* CIRCULAR ORANGE ICON */
+.cart-icon {
+    position: relative;
+    top: 20px;
+    right: 20px;
+    background: #ff7f00; /* Vibrant Orange */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 5000; /* High z-index to stay above nav */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+#cart-count {
+    /* 1. Position it on the top-right corner of the circle */
+    position: absolute;
+    top: -5px;    /* Negative value moves it UP */
+    right: -5px;  /* Negative value moves it RIGHT */
+    z-index: 100; /* High number ensures it stays on top */
+
+    /* 2. Style the bubble */
+    background: white;
+    color: #ff7f00;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1.5px solid #ff7f00;
+    
+    /* 3. Perfect Circle sizing */
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* 4. Animation */
+    transition: transform 0.2s ease;
+    pointer-events: none; /* Prevents the number from blocking clicks on the cart */
+}
+
+
+/* RESPONSIVE MODAL SIDEBAR */
+#cart-modal {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Start hidden */
+    width: 350px; 
+    height: 100vh;
+    background: #1a1a1a;
+    color: white;
+    transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 6000;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+}
+
+#cart-modal.active {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+}
+
+/* YOUR CART TEXT ANIMATION */
+.cart-title span {
+    display: inline-block;
+    animation: bounce 2s infinite;
+    font-weight: 900;
+    color: #ff7f00;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); color: #fff; }
+}
+
+.close-cart {
+    font-size: 30px;
+    cursor: pointer;
+    color: #fff;
+}
+
+/* ITEMS CONTAINER */
+#cart-items-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-top: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #252525;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+
+
+/* FOOTER & TOTAL PRICE */
+.cart-footer {
+    border-top: 1px solid #333;
+    padding-top: 15px;
+    background: #1a1a1a;
+}
+
+.total-section {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #2ed573; /* Using your accent color for total */
+}
+
+@media (max-width: 480px) {
+    #cart-modal { width: 100%; }
+}
+
+
+/*---homepage1 ---*/
+/* --- INTRO SCREEN RESET --- */
+#intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    overflow: hidden;
+    animation: fadeOutIntro 1s ease-in-out forwards 8s; 
+}
+
+#intro-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.6;
+}
+
+.intro-text {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    gap: 15px;
+}
+
+.line {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.word {
+    font-size: clamp(2rem, 8vw, 4.5rem); 
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    opacity: 0; /* Hidden by default */
+    display: inline-block;
+    animation: wordReveal 1.2s ease-out forwards;
+}
+
+/* --- RE-CODED TIMING (Bulletproof) --- */
+/* Line 1 */
+.line:nth-child(1) .word:nth-child(1) { animation-delay: 0.8s; } /* Welcome */
+.line:nth-child(1) .word:nth-child(2) { animation-delay: 1.8s; } /* to */
+
+/* Line 2 - Direct selection */
+.line:nth-child(2) .word:nth-child(1) { animation-delay: 3.5s !important; } /* LUMINA */
+.line:nth-child(2) .word:nth-child(2) { animation-delay: 5.0s !important; } /* DINING */
+
+/* --- GLOWS --- */
+.blue.shadow {
+    color: #87CEEB !important;
+    opacity: 0; /* Ensure it starts hidden but uses the wordReveal animation */
+    text-shadow: 0 0 20px rgba(135, 206, 235, 0.8);
+    animation: wordReveal 1.2s ease-out forwards, neonPulse 1.5s infinite alternate;
+}
+
+.white { color: #ffffff; }
+
+/* --- KEYFRAMES --- */
+@keyframes wordReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes neonPulse {
+    from { text-shadow: 0 0 10px rgba(135, 206, 235, 0.5); }
+    to { text-shadow: 0 0 30px rgba(135, 206, 235, 1), 0 0 50px rgba(135, 206, 235, 0.6); }
+}
+
+@keyframes fadeOutIntro {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* Scroll Lock */
+body {
+    overflow: hidden; 
+    animation: allowScroll 0s forwards 9s; 
+}
+
+@keyframes allowScroll {
+    to { overflow-y: auto; }
+}
+
+/* --- REVISED BACKGROUND ANIMATION --- */
+.bg-animate { 
+    position: fixed; 
+    width: 100vw; 
+    height: 100vh; 
+    background: #000;
+    z-index: -1; 
+    overflow: hidden;
+}
+
+.circles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.circles div {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 20px;
+    height: 20px;
+    bottom: -150px;
+    animation: animateFoodFloat 25s linear infinite;
+    font-size: 2rem; 
+    opacity: 0.3; 
+    filter: drop-shadow(0 0 10px var(--primary)); 
+    will-change: transform;
+}
+
+.circles div:nth-child(1)::after { content: '🍕'; }
+.circles div:nth-child(2)::after { content: '🍔'; }
+.circles div:nth-child(3)::after { content: '🍜'; }
+.circles div:nth-child(4)::after { content: '🍣'; }
+.circles div:nth-child(5)::after { content: '🍟'; }
+.circles div:nth-child(6)::after { content: '🍩'; }
+.circles div:nth-child(7)::after { content: '🍰'; }
+.circles div:nth-child(8)::after { content: '🌮'; }
+.circles div:nth-child(9)::after { content: '🍹'; }
+.circles div:nth-child(10)::after { content: '☕'; }
+
+.circles div:nth-child(1) { left: 25%; font-size: 4rem; animation-delay: 0s; }
+.circles div:nth-child(2) { left: 10%; font-size: 1.5rem; animation-delay: 2s; animation-duration: 12s; }
+.circles div:nth-child(3) { left: 70%; font-size: 1.8rem; animation-delay: 4s; }
+.circles div:nth-child(4) { left: 40%; font-size: 3.5rem; animation-delay: 0s; animation-duration: 18s; }
+.circles div:nth-child(5) { left: 65%; font-size: 2rem; animation-delay: 0s; }
+.circles div:nth-child(6) { left: 75%; font-size: 4.5rem; animation-delay: 3s; }
+.circles div:nth-child(7) { left: 35%; font-size: 5rem; animation-delay: 7s; }
+.circles div:nth-child(8) { left: 50%; font-size: 1.6rem; animation-delay: 15s; animation-duration: 45s; }
+.circles div:nth-child(9) { left: 20%; font-size: 1.2rem; animation-delay: 2s; animation-duration: 35s; }
+.circles div:nth-child(10) { left: 85%; font-size: 5rem; animation-delay: 0s; animation-duration: 11s; }
+
+@keyframes animateFoodFloat {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+    50% { opacity: 0.15; }
+    100% { transform: translateY(-1200px) rotate(720deg); opacity: 0; }
+}
+
+/* --- NAVIGATION --- */
+/* ========================= */
+/* MODERN NAVBAR UPGRADE */
+/* ========================= */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    
+    /* Glass effect */
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: 0.4s ease;
+}
+
+/* LOGO ANIMATION */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    
+    background: linear-gradient(90deg, #ff4757, #1e90ff, #2ed573);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: logoFlow 4s linear infinite;
+}
+
+@keyframes logoFlow {
+    0% { background-position: 0%; }
+    100% { background-position: 200%; }
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+/* UNDERLINE ANIMATION */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #ff4757, #2ed573);
+    transition: 0.4s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: #ff4757;
+}
+
+/* ACTIVE LINK */
+.nav-links a.active {
+    color: #2ed573;
+}
+
+/* CART ICON ENHANCEMENT */
+.cart-icon {
+    background: linear-gradient(45deg, #ff7f00, #ff4757);
+    box-shadow: 0 0 20px rgba(255, 71, 87, 0.6);
+    transition: 0.3s;
+}
+
+.cart-icon:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
+/* NAV SCROLL EFFECT */
+nav.scrolled {
+    background: rgba(0,0,0,0.9);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+/* --- HERO SECTION --- */
+#home { height: 100vh; display: flex; align-items: center; justify-content: center; }
+.hero-content { display: flex; align-items: center; gap: 50px; }
+.animated-text { font-size: 6rem; font-weight: 900; animation: floating 3s infinite, colorShift 6s infinite; line-height: 1.1; }
+
+@keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+@keyframes colorShift { 0% { color: #ff4757; } 50% { color: #1e90ff; } 100% { color: #ff4757; } }
+
+.hero-img img { 
+    width: 350px; height: 350px; border-radius: 50%; 
+    animation: rotate3d 15s linear infinite; 
+    box-shadow: 0 0 30px var(--primary); 
+    object-fit: cover; border: 5px solid rgba(255,255,255,0.1); 
+}
+
+@keyframes rotate3d { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* --- MENU SECTION --- */
+.category-name { 
+    font-size: 2.5rem; 
+    margin: 60px 0 30px; 
+    padding-left: 20px; 
+    border-left: 8px solid var(--primary); 
+    text-transform: uppercase; 
+}
+
+.blink-text { animation: neonBlink 2s ease-in-out infinite; }
+
+@keyframes neonBlink { 
+    0%, 100% { color: #fff; text-shadow: 0 0 10px var(--primary); } 
+    50% { color: #1e90ff; text-shadow: 0 0 30px #1e90ff; } 
+}
+
+.menu-grid { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 40px; 
+    padding: 0 8%;
+}
+
+.food-card { 
+    background: rgba(17, 17, 17, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 25px; 
+    border-radius: 25px; 
+    text-align: center; 
+    border: 1px solid #333; 
+    opacity: 0; 
+    transform: translateY(60px) scale(0.95);
+    transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1); 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.food-card.reveal { 
+    opacity: 1 !important; 
+    transform: translateY(0) scale(1) !important; 
+}
+
+.img-wrapper {
+    overflow: hidden;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    background: #1a1a1a; 
+    height: 250px; 
+    position: relative;
+    width: 100%;
+}
+
+.food-video {
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    display: block; 
+    transition: transform 0.6s ease;
+}
+
+.food-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 25px rgba(255, 71, 87, 0.3);
+    background: rgba(25, 25, 25, 0.95);
+    transform: translateY(-10px);
+}
+
+.food-card:hover .food-video {
+    transform: scale(1.1);
+}
+
+.food-card h4 {
+    margin: 10px 0 5px;
+    font-size: 1.5rem;
+    color: var(--white);
+}
+
+.food-card p {
+    font-size: 1.2rem;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.add-btn { 
+    background: var(--primary); 
+    color: white; 
+    border: none; 
+    padding: 12px 25px; 
+    border-radius: 30px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    margin-top: 15px; 
+    transition: 0.3s;
+    width: fit-content;
+    align-self: center;
+}
+
+/* Hide all categories by default */
+.menu-category-content {
+    display: none;
+}
+
+/* Show only the active category */
+.menu-category-content.active {
+    display: block;
+}
+
+/* Optional: Smooth transition for the active button */
+.tab-btn.active {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+}
+
+/* Ensure inactive categories are completely hidden */
+.menu-category-content {
+    display: none;
+}
+
+/* Ensure active category is displayed */
+.menu-category-content.active {
+    display: block;
+}
+
+/* Ensure cards inside an active category can be seen */
+.menu-category-content.active .food-card.reveal {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+}
+
+/* Lightbox Container */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    overflow: hidden; /* Prevents scrollbars from background video */
+}
+
+/* Background Video Styling */
+.lightbox-bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Makes sure the bokeh fills the screen */
+    z-index: -1; /* Keeps it behind the main content */
+    filter: brightness(0.6); /* Slightly darkens the bokeh to make the food pop */
+}
+
+/* Main Food Video Container */
+.lightbox-content {
+    position: relative;
+    z-index: 1;
+    width: 90%; /* Increased for better mobile/tablet view */
+    max-width: 1000px; 
+    height: 80vh; /* Limits height to 80% of the screen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#lightbox-video {
+    width: auto; /* Allow width to be flexible */
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 20px;
+    border: 3px solid rgba(255, 71, 87, 0.5);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    background: #000; /* Fills empty space if video aspect ratio is different */
+    object-fit: contain; /* Ensures the whole video is visible without stretching */
+}
+.close-lightbox {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: white;
+    font-size: 50px;
+    cursor: pointer;
+    z-index: 2;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* --- OFFERS SECTION BASE --- */
+#offers {
+    position: relative;
+    padding: 100px 20px;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+    text-align: center;
+}
+
+/* --- ANIMATED HEADER --- */
+.offers-header h2 {
+    font-size: 2.8rem;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    
+    /* Corrected Gradient Text */
+    background: linear-gradient(90deg, #ff4757, #ff9f43, #2ed573, #1e90ff, #ff4757);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Separate animations clearly */
+    animation: textFlow 4s linear infinite, textFloat 3s ease-in-out infinite;
+    display: inline-block; /* Required for transform animations */
+}
+
+@keyframes textFlow {
+    0% { background-position: 0% center; }
+    100% { background-position: 300% center; }
+}
+
+@keyframes textFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* --- THE UNVEIL ANIMATION --- */
+.offers-banner-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    z-index: 2;
+    
+    /* Initial state before scroll */
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* When Scrolled Into View */
+.offers-banner-container.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/*.reveal-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    z-index: 3;
+    transform-origin: left;
+    transition: transform 1.5s 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}*/
+
+.reveal-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000; /* Match background for seamless look */
+    z-index: 3;
+    /* Change origin to center to mimic the video unveiling */
+    transform-origin: center; 
+    transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.offers-banner-container.show .reveal-mask {
+    transform: scaleX(0); /* Shrinks to the center line */
+}
+
+.offers-banner-container.show .reveal-mask {
+    transform: scaleX(0);
+}
+
+.promo-img {
+    width: 100%;
+    display: block;
+    filter: brightness(0.2);
+    transform: scale(1.3);
+    transition: filter 1.5s 0.8s ease, transform 2s 0.8s ease;
+}
+
+.offers-banner-container.show .promo-img {
+    filter: brightness(1);
+    transform: scale(1);
+}
+
+/* --- CELEBRATION SHOWER EFFECT --- */
+.shower-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1; /* Behind the banner but over the background */
+}
+
+.star {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%; /* Makes them look like confetti/sparks */
+    opacity: 0;
+    animation: celebrate 3s linear infinite;
+}
+
+@keyframes celebrate {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+
+/* --- UPDATED REVIEWS SECTION --- */
+/* --- UPDATED REVIEWS SECTION --- */
+#reviews { 
+    position: relative; /* Required for absolute background */
+    padding: 80px 8%; 
+    text-align: center; 
+    background-color: #000; 
+    overflow: hidden; /* Keeps the video from leaking outside the section */
+}
+
+/* Background Video Styling */
+.section-bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0; /* Behind everything */
+    opacity: 0.6; /* Adjust this to make the background darker or lighter */
+}
+
+.reviews-grid { 
+    position: relative; /* Ensure it stays above background */
+    z-index: 2;
+    display: flex; 
+    justify-content: center;
+    gap: 30px; 
+    flex-wrap: wrap; 
+}
+
+.category-name.blink-text {
+    position: relative; /* Ensure it stays above background */
+    z-index: 2;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    margin-bottom: 50px;
+    letter-spacing: 2px;
+}
+
+.review-card { 
+    position: relative;
+    background: rgba(13, 13, 13, 0.7); /* Slightly more transparent to see bg video */
+    padding: 40px 20px; 
+    border-radius: 20px; 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    width: 400px; 
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), 0 0 40px rgba(100, 100, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 2;
+}
+
+.review-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+/* Card Video Styling (The smaller videos inside cards) */
+.card-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3; 
+    z-index: 1;
+}
+
+.review-content {
+    position: relative;
+    z-index: 2; 
+}
+
+.stars {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    color: #ffcc00; 
+}
+
+.category-name.blink-text {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    margin-bottom: 50px;
+    letter-spacing: 2px;
+}
+
+/* --- UPDATED FOOTER STYLES --- */
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    padding: 60px 8%; /* Matched your existing padding 8% */
+    background: #111;
+    color: white;
+}
+
+.footer-box h4 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #ff4757;
+    text-transform: uppercase;
+}
+
+footer {
+    border-top: 2px solid transparent;
+    border-image: linear-gradient(90deg, transparent, #ff4757, #1e90ff, transparent);
+    border-image-slice: 1;
+    background: linear-gradient(180deg, #111 0%, #000 100%);
+}
+
+/* Form Styles */
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #222;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 5px;
+    outline: none;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--primary);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #ff4757;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    animation: buttonGlow 1s infinite;
+}
+
+@keyframes buttonGlow {
+    0%, 100% { box-shadow: 0 0 5px rgba(255, 71, 87, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(255, 71, 87, 0.8); }
+}
+
+.submit-btn:after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(30deg);
+    transition: 0.5s;
+}
+
+.submit-btn:hover:after {
+    left: 120%; /* A sleek shine swipe on hover */
+}
+
+/* --- FIXED Location List Animation --- */
+.location-list {
+    list-style: none;
+    padding: 0;
+}
+
+.location-list li {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    color: white;
+
+    /* Starting state: Hidden and to the left */
+    opacity: 0; 
+    transform: translateX(-30px);
+    
+    /* Play animation immediately when the footer loads */
+    animation: slideInLocations 0.8s ease forwards;
+}
+
+@keyframes slideInLocations {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Delays for the "Ladder" effect */
+.location-list li:nth-child(1) { animation-delay: 0.1s; }
+.location-list li:nth-child(2) { animation-delay: 0.2s; }
+.location-list li:nth-child(3) { animation-delay: 0.3s; }
+.location-list li:nth-child(4) { animation-delay: 0.4s; }
+.location-list li:nth-child(5) { animation-delay: 0.5s; }
+.location-list li:nth-child(6) { animation-delay: 0.6s; }
+
+.loc-icon {
+    margin-right: 12px;
+    font-size: 1.3rem;
+}
+
+
+
+
+/* Social Boxes */
+/* Floating Social Animation */
+
+.social-box img {
+    width:48px; /* Control the actual icon size here */
+    height: 48px;
+    object-fit: contain; /* Prevents stretching */
+    transition: transform 0.3s ease;
+}
+
+.social-box {
+    width: 50px;
+    height: 50px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px; 
+    transition: transform 0.3s, background 0.3s;
+    overflow: hidden; /* This is the safety net */
+    flex-shrink: 0; /* Prevents the box from squishing */
+    animation: floatIcon 4s ease-in-out infinite;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    align-items: center; /* Vertical alignment */
+    justify-content: flex-start; /* Keeps them to the left */
+    margin-top: 10px;
+}
+
+.social-box:nth-child(2) {
+    animation-delay: 2s; /* Offset the second icon */
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.social-box:hover {
+    animation-play-state: paused; /* Stop floating when user tries to click */
+    background: var(--primary) !important;
+    transform: scale(1.1) rotate(5deg);
+}
+
+.social-box:hover img {
+    filter: brightness(0) invert(1); /* Turns icon white on hover */
+}
+
+/* SUCCESS POPUP STYLES */
+.popup-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.popup-overlay.active { display: flex; }
+
+.popup-content {
+    background: #fff;
+    padding: 50px;
+    border-radius: 20px;
+    position: relative;
+    text-align: center;
+    max-width: 400px;
+    overflow: hidden;
+}
+
+.close-popup-x {
+    position: absolute;
+    top: 15px; right: 15px;
+    background: none; border: none;
+    font-size: 24px; cursor: pointer; color: #333;
+}
+
+.animate-pop-text {
+    color: #2ed573;
+    animation: textPulse 1s infinite alternate;
+}
+
+@keyframes textPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.check-icon {
+    font-size: 50px; color: #2ed573; margin-bottom: 10px;
+}
+
+.streak {
+    position: absolute;
+    width: 4px; height: 15px;
+    background: #ff4757;
+    animation: drop 2s linear forwards;
+}
+
+@keyframes drop {
+    0% { transform: translateY(-50px); opacity: 1; }
+    100% { transform: translateY(400px); opacity: 0; }
+}
+
+.copyright {
+    text-align: center;
+    padding: 20px;
+    background: #000;
+    color: #666;
+    border-top: 1px solid #222;
+}
+
+/* --- FOOTER & RESPONSIVE --- */
+@media (max-width: 1024px) {
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .hero-content { flex-direction: column; text-align: center; }
+    .animated-text { font-size: 3.5rem; }
+    .footer-container { grid-template-columns: 1fr; text-align: center; }
+    .social-links { justify-content: center; }
+    .location-list li { justify-content: center; }
+}
+
+/* Video Modals */
+.video-popup {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center;
+}
+.video-popup.active { display: flex; }
+.video-container { width: 80%; max-width: 800px; position: relative; border-radius: 15px; overflow: hidden; }
+.close-video { position: absolute; top: 10px; right: 20px; color: white; font-size: 40px; cursor: pointer; background: none; border: none; z-index: 10001; }
+
+
+/* ========================= */
+/* ORDER BUTTON (CART) */
+/* ========================= */
+#order-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: linear-gradient(45deg, #ff4757, #ff6b81);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Disabled state */
+#order-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Hover animation */
+#order-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 71, 87, 0.7);
+}
+
+/* Click effect */
+#order-btn:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+
+/* ========================= */
+/* ORDER SUCCESS POPUP */
+/* ========================= */
+#order-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 12000;
+}
+
+#order-popup.active {
+    display: flex;
+}
+
+/* Popup box */
+#order-popup .popup-content {
+    background: #111;
+    padding: 50px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255, 71, 87, 0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Animated text */
+.order-text {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #2ed573;
+    animation: popSlide 0.8s ease forwards;
+}
+
+/* Sub text animation */
+.order-subtext {
+    margin-top: 10px;
+    color: #ccc;
+    font-size: 1rem;
+    animation: fadeInText 1.5s ease forwards;
+}
+
+/* Animation keyframes */
+@keyframes popSlide {
+    0% {
+        transform: translateY(50px) scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInText {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Optional glow effect */
+.order-text {
+    text-shadow: 0 0 10px rgba(46, 213, 115, 0.8),
+                 0 0 20px rgba(46, 213, 115, 0.5);
+}
